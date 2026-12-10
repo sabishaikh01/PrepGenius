@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block content %}
+<header class="resume-hero"><div class="resume-liquid" aria-hidden="true"></div><h1>Skill courses</h1>
+<p>Explore courses for {{ career.target_role }} and practice what you learn.</p></header>
+<form class="card" method="get">
+<label for="course-topic">Find a course by skill</label>
+<select id="course-topic" name="topic">{% for topic in topics %}<option>{{ topic }}</option>{% endfor %}</select>
+<button class="btn">Show courses</button></form>
+{% set selected = request.args.get('topic') %}
+{% for topic in topics if not selected or topic == selected %}{% set course = courses[topic] %}
+<article class="card" data-course-topic="{{ topic }}">
+<p class="studio-muted">{{ topic }} · {{ course.provider }}{% if topic == focus %} · Suggested for your role{% endif %}</p>
+<h2>{{ course.title }}</h2>
+<details {% if loop.first %}open{% endif %}><summary>PrepGenius study plan</summary>
+<ol>{% for step in course.steps %}<li>{{ step }}</li>{% endfor %}</ol></details>
+<p><a class="btn" href="{{ course.url }}" target="_blank" rel="noopener noreferrer">{{ course.title }} ? {{ course.provider }}</a></p>
+{% for alternative in course.alternatives %}
+<p data-alternative><a class="btn" href="{{ alternative.url }}" target="_blank" rel="noopener noreferrer">{{ alternative.title }} ? {{ alternative.provider }}</a></p>
+{% endfor %}
+</article>{% else %}<p>No course matches this skill. Choose another skill above.</p>{% endfor %}
+{% endblock %}

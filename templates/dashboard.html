@@ -1,0 +1,88 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap;">
+    <div>
+        <span class="badge badge-blue">{{ profile['stream'] }}</span>
+        <h2 style="margin:8px 0 4px 0;">Welcome, {{ session.get('name') }}</h2>
+        <p style="margin:0; color:#475569;"><strong>Degree:</strong> {% if profile['degree'] in career_streams.get(profile['stream'], {}).get('degrees', []) %}{{ profile['degree'] }}{% else %}<a href="/profile">Review saved degree</a>{% endif %} | <strong>CGPA:</strong> {{ profile['cgpa'] }} | <strong>Target Role:</strong> {{ profile['target_role'] }}</p>
+    </div>
+    <div style="margin-top:10px;">
+        <a href="/courses" class="btn">Explore courses</a>
+        <a href="/resume" class="btn" style="background:#0f766e;">Scan Resume ATS</a>
+        <a href="/companies" class="btn" style="background:#4338ca;">Check Company Eligibility</a>
+    </div>
+</div>
+
+{% if ('mock_tests' not in g.disabled_features or 'application_tracker' not in g.disabled_features
+       or 'placement_report' not in g.disabled_features) %}
+<section class="placement-tools" aria-labelledby="placement-tools-heading">
+    <h2 id="placement-tools-heading">Placement tools</h2>
+    <div class="placement-tool-grid">
+        {% if 'mock_tests' not in g.disabled_features %}
+        <a href="{{ url_for('mock_tests', attempt=active_mock.attempt_id) if active_mock else url_for('mock_tests') }}">
+            <h3>Timed mock test</h3>
+            <p>{{ 'Resume your current test before the timer ends.' if active_mock else 'Practice a mix of questions for your stream under a time limit.' }}</p>
+            <span>{{ 'Resume test' if active_mock else 'Open mock tests' }} &rarr;</span>
+        </a>
+        {% endif %}
+        {% if 'application_tracker' not in g.disabled_features %}
+        <a href="{{ url_for('application_tracker') }}">
+            <h3>Application tracker</h3>
+            {% if next_action %}
+            <p><strong>{{ next_action.company }}</strong> &middot; {{ next_action.next_action }}{% if next_action.due_date %}<br>Due <time datetime="{{ next_action.due_date }}">{{ next_action.due_date }}</time>{% endif %}</p>
+            {% else %}
+            <p>Track each role, hiring stage and next follow-up.</p>
+            {% endif %}
+            <span>View applications &rarr;</span>
+        </a>
+        {% endif %}
+        {% if 'placement_report' not in g.disabled_features %}
+        <a href="{{ url_for('placement_report') }}">
+            <h3>Placement report</h3>
+            <p>Bring your scores and practice history to a mentor meeting.</p>
+            <span>View report &rarr;</span>
+        </a>
+        {% endif %}
+    </div>
+</section>
+{% endif %}
+
+<section class="card planner" data-planner="{{ session.get('user_id') }}" aria-labelledby="planner-title">
+    <div class="planner-head">
+        <h3 id="planner-title">This week's checklist</h3>
+        <output aria-live="polite">0 of 3 complete</output>
+    </div>
+    <progress value="0" max="3" aria-label="Weekly checklist progress"></progress>
+    <ul>
+        <li><label><input type="checkbox" value="assessment"> Take an assessment</label><a href="{{ url_for('quiz') }}">Practice</a></li>
+        <li><label><input type="checkbox" value="interview"> Try a mock interview</label><a href="/interview">Start</a></li>
+        <li><label><input type="checkbox" value="resume"> Revise a resume bullet</label><a href="/resume">Review</a></li>
+    </ul>
+    <p class="studio-muted" data-storage-note>Saved in this browser. A new checklist starts each Monday.</p>
+</section>
+
+<div class="card">
+    <h3 style="margin-top:0; color:#1e3a8a;">AI Personalized Preparation Plan ({{ profile['stream'] }})</h3>
+    <p style="font-size:13px; color:#64748b;">Formula: <code>Priority = 0.50 × SkillGap + 0.30 × RoleRelevance + 0.20 × PracticeNeed</code></p>
+    <div class="studio-table"><table>
+        <tr>
+            <th>Topic</th>
+            <th>Accuracy</th>
+            <th>Priority Score</th>
+            <th>Recommended Level</th>
+            <th>AI Guidance & Study Resource</th>
+            <th>Action</th>
+        </tr>
+        {% for rec in recommendations %}
+        <tr>
+            <td><strong>{{ rec.topic }}</strong></td>
+            <td>{{ rec.accuracy ~ '%' if rec.accuracy is not none else 'Not Attempted' }}</td>
+            <td><strong>{{ rec.priority_score }}</strong></td>
+            <td><span class="badge badge-amber">{{ rec.level }}</span></td>
+            <td>{{ rec.reason }}<br><a href="{{ url_for('courses', topic=rec.topic) }}">View course and study plan</a></td>
+            <td><a href="{{ url_for('quiz', topic=rec.topic) }}" class="btn" style="padding:6px 12px; font-size:12px;">Practice</a></td>
+        </tr>
+        {% endfor %}
+    </table></div>
+</div>
+{% endblock %}

@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card">
+    <h2>Company Eligibility & Placement Readiness Tracker</h2>
+    {% if 'application_tracker' not in g.disabled_features %}<a href="{{ url_for('application_tracker') }}">Open my application tracker</a>{% endif %}
+    <p><strong>Stream:</strong> {{ profile['stream'] }} | <strong>Your CGPA:</strong> {{ profile['cgpa'] }} | <strong>Overall Assessment Accuracy:</strong> {{ avg_acc }}%</p>
+    <table>
+        <tr>
+            <th>Recruiting Company</th>
+            <th>Min CGPA</th>
+            <th>Required Test Accuracy</th>
+            <th>Key Hiring Focus</th>
+            <th>Readiness Status</th>
+        </tr>
+        {% for comp in company_list %}
+        <tr>
+            <td><strong>{{ comp.name }}</strong></td>
+            <td>{{ comp.min_cgpa }}</td>
+            <td>{{ comp.min_acc }}%</td>
+            <td>{{ comp.focus }}</td>
+            <td>
+                <span class="badge {{ 'badge-green' if comp.ready else 'badge-amber' }}">
+                    {{ comp.status }}
+                </span>
+            </td>
+        </tr>
+        {% else %}<tr><td colspan="5">Company benchmarks for this stream are unavailable. Check the requirements in your target employer's job posting.</td></tr>{% endfor %}
+    </table>
+</div>
+{% endblock %}

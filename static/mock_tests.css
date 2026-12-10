@@ -1,0 +1,20 @@
+.mock-test { max-width: 840px; margin-inline: auto; overflow-wrap: anywhere; }
+.mock-test h1 { margin: 12px 0; font-size: clamp(1.65rem, 4vw, 2.3rem); }
+.mock-test h2 { margin: 14px 0; font-size: 1.2rem; }
+.mock-metrics, .mock-controls { display: flex; flex-wrap: wrap; gap: 12px; }
+.mock-metrics > div, .mock-time { background: #eef7f6; border-radius: 9px; padding: 12px 16px; }
+.mock-metrics dt, .mock-time span { color: #385964; font-size: .9rem; }
+.mock-metrics dd { font-size: 1.45rem; font-weight: 700; margin: 4px 0 0; }
+.mock-history { list-style: none; padding: 0; }
+.mock-history li { display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: baseline; padding: 10px 0; border-bottom: 1px solid #dce6e8; }
+.mock-history li > :first-child { flex: 1 1 170px; }
+.mock-test fieldset { margin: 22px 0; min-width: 0; border: 1px solid #c8dcdf; border-radius: 9px; }
+.mock-test legend { padding-inline: 6px; font-weight: 650; }
+.mock-test small { display: block; color: #385964; margin: 0 0 6px; }
+.mock-test label { display: flex; gap: 9px; align-items: baseline; padding: 8px; border-radius: 7px; cursor: pointer; }
+.mock-test label:has(:checked) { background: #e4f2ef; }
+.mock-test input[type=radio] { width: auto; flex: none; margin: 0; accent-color: #006766; }
+.mock-test details { padding: 12px 0; border-top: 1px solid #dce6e8; }
+.mock-test summary { cursor: pointer; }
+.mock-time { display: inline-flex; align-items: baseline; gap: 12px; }
+.mock-time strong { font-variant-numeric: tabular-nums; }

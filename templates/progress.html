@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card">
+    <h2>Topic-Wise Performance & Visual Analytics</h2>
+    {% if 'placement_report' not in g.disabled_features %}<a href="{{ url_for('placement_report') }}">View printable placement report</a>{% endif %}
+    <div class="studio-table" role="region" aria-label="Topic performance" tabindex="0">
+    <table>
+        <tr>
+            <th>Topic</th>
+            <th>Attempts</th>
+            <th>Score</th>
+            <th>Accuracy</th>
+            <th style="width:200px;">Visual Progress</th>
+        </tr>
+        {% for stat in topic_stats %}
+        <tr>
+            <td><strong>{{ stat.topic }}</strong></td>
+            <td>{{ stat.attempts }}</td>
+            <td>{{ stat.correct }} / {{ stat.total }}</td>
+            <td>{{ stat.accuracy }}%</td>
+            <td>
+                <div class="progress-bar-bg">
+                    <div class="progress-bar-fill" style="width: {{ stat.accuracy }}%; background: {{ '#16a34a' if stat.accuracy >= 70 else ('#d97706' if stat.accuracy >= 40 else '#2563eb') }};"></div>
+                </div>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+    </div>
+</div>
+
+<div class="card">
+    <h3>Recent Assessment History</h3>
+    {% if history %}
+    <div class="studio-table" role="region" aria-label="Assessment history" tabindex="0">
+    <table>
+        <tr><th>Date & Time</th><th>Category</th><th>Topic</th><th>Score</th><th>Answers</th></tr>
+        {% for h in history %}
+        <tr>
+            <td>{{ h['completed_at'] }}</td>
+            <td>{{ h['category'] }}</td>
+            <td>{{ h['topic'] }}</td>
+            <td>{{ h['total_score'] }} / {{ h['max_score'] }}</td>
+            <td><a href="{{ url_for('assessment_review', attempt_id=h['attempt_id']) }}" aria-label="Review answers for {{ h['topic'] }} from {{ h['completed_at'] }}">Review answers</a></td>
+        </tr>
+        {% endfor %}
+    </table>
+    </div>
+    {% else %}
+    <p>Your completed assessments will appear here.</p>
+    {% if 'quiz' not in g.disabled_features %}<a class="btn" href="{{ url_for('quiz') }}">Start an assessment</a>{% endif %}
+    {% endif %}
+</div>
+{% endblock %}

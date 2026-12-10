@@ -1,0 +1,75 @@
+{% extends 'base.html' %}
+{% block page_styles %}
+<link rel="stylesheet" href="{{ url_for('static', filename='placement_report.css') }}">
+{% endblock %}
+{% block content %}
+<article class="placement-report" aria-labelledby="report-heading">
+    <header class="pr-header">
+        <div class="pr-masthead">
+            <span>PrepGenius</span>
+            <button type="button" class="btn pr-print" onclick="window.print()">Print / Save PDF</button>
+        </div>
+        <h1 id="report-heading">Placement progress report</h1>
+        <p class="pr-byline">{{ student.name }}</p>
+        {% if student.degree or student.branch or student.graduation_year %}
+        <p class="pr-academic">
+            {{ [student.degree, student.branch] | select | join(' · ') }}
+            {% if student.graduation_year %}{{ ' · ' if student.degree or student.branch }}Class of {{ student.graduation_year }}{% endif %}
+        </p>
+        {% endif %}
+        {% if student.target_role %}<p class="pr-role">Target role <strong>{{ student.target_role }}</strong></p>{% endif %}
+        <p class="pr-date">As of <time datetime="{{ generated }}">{{ generated.strftime('%d %b %Y') }}</time> · Dates in UTC</p>
+    </header>
+
+    {% if quiz_visible %}
+    <section aria-labelledby="pr-quiz">
+        <h2 id="pr-quiz">Quiz performance</h2>
+        {% if topics %}
+        {% set correct = topics | sum(attribute='correct') %}
+        {% set possible = topics | sum(attribute='possible') %}
+        <p>{{ topics | sum(attribute='attempts') }} completed · {{ correct }} of {{ possible }} questions correct{% if possible %} ({{ '%.1f' | format(100 * correct / possible) }}%){% endif %}</p>
+        <div class="pr-table-wrap">
+            <table aria-label="Quiz scores by topic">
+                <thead><tr><th scope="col">Topic</th><th scope="col">Attempts</th><th scope="col">Correct</th><th scope="col">Latest</th></tr></thead>
+                <tbody>{% for t in topics %}
+                    <tr><th scope="row">{{ t.topic }}</th><td>{{ t.attempts }}</td><td>{{ t.correct }}/{{ t.possible }}</td><td>{{ t.latest }}</td></tr>
+                {% endfor %}</tbody>
+            </table>
+        </div>
+        {% else %}<p>No quizzes completed yet.</p>{% endif %}
+    </section>
+    {% endif %}
+
+    {% if 'mock_tests' not in g.disabled_features %}
+    <section aria-labelledby="pr-mocks">
+        <h2 id="pr-mocks">Recent timed mock tests</h2>
+        {% if mocks %}
+        <ul class="pr-mocks">
+            {% for mock in mocks %}
+            <li><time>{{ mock.completed }}</time><strong>{{ mock.total_score }}/{{ mock.max_score }}</strong></li>
+            {% endfor %}
+        </ul>
+        {% else %}<p>No timed mock tests completed yet.</p>{% endif %}
+    </section>
+    {% endif %}
+
+    {% if activities %}
+    <section aria-labelledby="pr-activities">
+        <h2 id="pr-activities">Latest practice results</h2>
+        <dl class="pr-activities">
+        {% for name, item in activities %}
+            <div>
+                <dt>{{ name }}</dt>
+                {% if item %}
+                <dd><strong>{{ item.result }}</strong><time>{{ item.completed }}</time><span>{{ item.detail }}</span></dd>
+                {% else %}<dd>No result recorded yet.</dd>{% endif %}
+            </div>
+        {% endfor %}
+        </dl>
+    </section>
+    {% endif %}
+    {% if not quiz_visible and 'mock_tests' in g.disabled_features and not activities %}
+    <p class="pr-unavailable">Practice results are currently paused.</p>
+    {% endif %}
+</article>
+{% endblock %}

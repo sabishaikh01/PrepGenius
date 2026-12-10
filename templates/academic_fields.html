@@ -1,0 +1,22 @@
+{% set current = profile if profile is defined else {} %}
+{% set selected_stream = current.get('stream') if current is mapping else current['stream'] %}
+{% set selected_degree = current.get('degree') if current is mapping else current['degree'] %}
+{% set selected_role = current.get('target_role') if current is mapping else current['target_role'] %}
+<label for="academic-stream">Academic stream</label>
+<select name="stream" id="academic-stream" required>
+    <option value="">Choose your stream</option>
+    {% for stream in career_streams %}<option {% if stream == selected_stream %}selected{% endif %}>{{ stream }}</option>{% endfor %}
+</select>
+<label for="academic-degree">Degree or qualification</label>
+<select name="degree" id="academic-degree" required>
+    <option value="">Choose a degree for your stream</option>
+    {% for degree in career_streams.get(selected_stream, {}).get('degrees', []) %}<option {% if degree == selected_degree %}selected{% endif %}>{{ degree }}</option>{% endfor %}
+</select>
+{% if selected_degree and selected_degree not in career_streams.get(selected_stream, {}).get('degrees', []) %}
+<p class="alert alert-error">Your saved degree “{{ selected_degree }}” needs review. Select your actual qualification above.</p>
+{% endif %}
+<label for="academic-role">Target placement role</label>
+<input id="academic-role" name="target_role" list="placement-roles" value="{{ selected_role or '' }}" placeholder="Search roles or enter your own" required minlength="2" maxlength="80">
+<datalist id="placement-roles"></datalist>
+<script id="academic-catalog" type="application/json">{{ career_streams|tojson }}</script>
+<script defer src="{{ url_for('static', filename='academic.js') }}"></script>

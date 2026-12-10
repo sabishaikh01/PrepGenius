@@ -1,0 +1,93 @@
+{
+  "Python & OOP": [
+    {
+      "title": "Programming for Everybody (Getting Started with Python)",
+      "provider": "University of Michigan",
+      "url": "https://www.coursera.org/learn/python"
+    }
+  ],
+  "DBMS & SQL": [
+    {
+      "title": "Interactive SQL Lessons",
+      "provider": "SQLBolt",
+      "url": "https://sqlbolt.com/"
+    }
+  ],
+  "Data Structures": [
+    {
+      "title": "Introduction to Algorithms",
+      "provider": "MIT OpenCourseWare",
+      "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/"
+    }
+  ],
+  "Quantitative Aptitude": [
+    {
+      "title": "Statistics and Probability",
+      "provider": "Khan Academy",
+      "url": "https://www.khanacademy.org/math/statistics-probability"
+    }
+  ],
+  "Logical Reasoning": [
+    {
+      "title": "Think Again I: How to Understand Arguments",
+      "provider": "Duke University",
+      "url": "https://www.coursera.org/learn/understanding-arguments"
+    }
+  ],
+  "Financial & Market Analysis": [
+    {
+      "title": "Financial Markets",
+      "provider": "Yale University",
+      "url": "https://www.coursera.org/learn/financial-markets-global"
+    }
+  ],
+  "Business Strategy & Marketing": [
+    {
+      "title": "Foundations of Business Strategy",
+      "provider": "University of Virginia",
+      "url": "https://www.coursera.org/learn/uva-darden-strategy101"
+    }
+  ],
+  "HR & Operations Management": [
+    {
+      "title": "Introduction to Operations Management",
+      "provider": "University of Pennsylvania",
+      "url": "https://www.coursera.org/learn/wharton-operations"
+    }
+  ],
+  "Mechanics of materials": [
+    {
+      "title": "Mechanics of Materials II",
+      "provider": "Georgia Tech",
+      "url": "https://www.coursera.org/learn/mechanics2"
+    }
+  ],
+  "Clinical research": [
+    {
+      "title": "Design and Interpretation of Clinical Trials",
+      "provider": "Johns Hopkins University",
+      "url": "https://www.coursera.org/learn/clinical-trials"
+    }
+  ],
+  "Architecture": [
+    {
+      "title": "Roman Architecture",
+      "provider": "Yale University",
+      "url": "https://www.coursera.org/learn/roman-architecture"
+    }
+  ],
+  "Instructional design": [
+    {
+      "title": "Learning Technologies Foundations and Applications",
+      "provider": "University of Illinois Urbana-Champaign",
+      "url": "https://www.coursera.org/learn/learning-technologies-foundations-applications"
+    }
+  ],
+  "Hotel distribution": [
+    {
+      "title": "Demand Management",
+      "provider": "ESSEC Business School",
+      "url": "https://www.coursera.org/learn/demandmanagement"
+    }
+  ]
+}

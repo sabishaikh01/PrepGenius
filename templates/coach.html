@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="studio-heading">
+    <h1>Placement Coach</h1>
+    <p>Practice an interview for your target role or ask for a course and a study plan. <a href="/courses">Browse courses</a></p>
+</section>
+<section class="card coach-panel" data-coach data-endpoint="{{ url_for('coach_message') }}">
+    <div class="coach-toolbar">
+        <div>
+            <label for="coach-mode">Chat mode</label>
+            <select id="coach-mode" aria-describedby="coach-mode-help">
+                <option value="local">Built-in coach</option>
+                {% if openai_enabled %}<option value="openai">OpenAI</option>{% endif %}
+            </select>
+        </div>
+        <button type="button" class="studio-secondary" id="coach-clear">Clear chat</button>
+    </div>
+    <p class="studio-muted" id="coach-mode-help">Built-in coaching runs inside PrepGenius.</p>
+    {% if openai_enabled %}
+    <p class="studio-muted" id="coach-openai-help" hidden>OpenAI mode sends your selected stream, target role, and chat messages to OpenAI. Keep personal details out of the chat.</p>
+    {% endif %}
+    <div class="coach-log" id="coach-log" role="log" aria-label="Chat messages" tabindex="0">
+        <p class="coach-message"><strong>PrepGenius</strong><span>What would you like to work on today?</span></p>
+    </div>
+    <div class="coach-starters" aria-label="Suggested prompts">
+        {% for label, prompt in starters %}
+        <button class="studio-secondary" type="button" data-prompt="{{ prompt }}">{{ label }}</button>
+        {% endfor %}
+    </div>
+    <p class="coach-status studio-muted" id="coach-status" role="status"></p>
+    <form class="coach-composer" id="coach-form">
+        <label for="coach-input">Your message</label>
+        <div>
+            <input id="coach-input" type="text" maxlength="1800" required autocomplete="off" placeholder="Ask about placement prep">
+            <button type="submit" class="btn" id="coach-send">Send</button>
+        </div>
+    </form>
+</section>
+{% endblock %}

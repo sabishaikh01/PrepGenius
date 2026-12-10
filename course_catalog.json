@@ -1,0 +1,137 @@
+{
+  "Python & OOP": {
+    "title": "Programming with Python",
+    "provider": "Harvard CS50",
+    "url": "https://cs50.harvard.edu/python/",
+    "steps": [
+      "Practice functions and loops",
+      "Organize records with classes",
+      "Build a tested command-line application"
+    ]
+  },
+  "DBMS & SQL": {
+    "title": "Introduction to Databases with SQL",
+    "provider": "Harvard CS50",
+    "url": "https://cs50.harvard.edu/sql/",
+    "steps": [
+      "Filter and group records",
+      "Join related tables",
+      "Design a database and explain one index"
+    ]
+  },
+  "Data Structures": {
+    "title": "Introduction to Computer Science",
+    "provider": "Harvard CS50",
+    "url": "https://cs50.harvard.edu/x/",
+    "steps": [
+      "Trace searches on arrays",
+      "Compare two sorting strategies",
+      "Implement a data structure and explain its cost"
+    ]
+  },
+  "Quantitative Aptitude": {
+    "title": "Introduction to Statistics",
+    "provider": "Stanford University",
+    "url": "https://www.coursera.org/learn/stanford-statistics",
+    "steps": [
+      "Summarize a small dataset",
+      "Compare samples and distributions",
+      "Explain what a confidence interval means"
+    ]
+  },
+  "Logical Reasoning": {
+    "title": "Learning How to Learn",
+    "provider": "Deep Teaching Solutions",
+    "url": "https://www.coursera.org/learn/learning-how-to-learn",
+    "steps": [
+      "Break a difficult problem into chunks",
+      "Use retrieval practice on missed questions",
+      "Repeat a timed reasoning set and compare errors"
+    ]
+  },
+  "Financial & Market Analysis": {
+    "title": "Introduction to Corporate Finance",
+    "provider": "University of Pennsylvania",
+    "url": "https://www.coursera.org/learn/wharton-finance",
+    "steps": [
+      "Compare cash flows over time",
+      "Discount a proposed investment",
+      "Write a recommendation with your assumptions"
+    ]
+  },
+  "Business Strategy & Marketing": {
+    "title": "Introduction to Marketing",
+    "provider": "University of Pennsylvania",
+    "url": "https://www.coursera.org/learn/wharton-marketing",
+    "steps": [
+      "Identify a customer segment",
+      "Compare two positioning strategies",
+      "Draft a brief with a measurable campaign goal"
+    ]
+  },
+  "HR & Operations Management": {
+    "title": "Preparing to Manage Human Resources",
+    "provider": "University of Minnesota",
+    "url": "https://www.coursera.org/learn/managing-human-resources",
+    "steps": [
+      "Compare approaches to managing people",
+      "Analyze an employee motivation scenario",
+      "Propose an HR policy and a way to evaluate it"
+    ]
+  },
+  "Mechanics of materials": {
+    "stream": "Core Engineering & Technology",
+    "title": "Mechanics of Materials I",
+    "provider": "Georgia Tech",
+    "url": "https://www.coursera.org/learn/mechanics-1",
+    "steps": [
+      "Draw a free-body diagram",
+      "Compute axial stress and strain",
+      "Explain a material choice under a stated load"
+    ]
+  },
+  "Clinical research": {
+    "stream": "Medicine & Allied Health",
+    "title": "Understanding Clinical Research",
+    "provider": "University of Cape Town",
+    "url": "https://www.coursera.org/learn/clinical-research",
+    "steps": [
+      "Identify the study design",
+      "Interpret a reported association",
+      "Summarize a study and its limitations"
+    ]
+  },
+  "Architecture": {
+    "stream": "Architecture & Planning",
+    "title": "Making Architecture",
+    "provider": "IE University",
+    "url": "https://www.coursera.org/learn/making-architecture",
+    "steps": [
+      "Observe a site and its constraints",
+      "Sketch alternative concepts",
+      "Present a design with a rationale"
+    ]
+  },
+  "Instructional design": {
+    "stream": "Education & Training",
+    "title": "Instructional Design Foundations and Applications",
+    "provider": "University of Illinois Urbana-Champaign",
+    "url": "https://www.coursera.org/learn/instructional-design-foundations-applications",
+    "steps": [
+      "Identify a learning need",
+      "Write a measurable objective",
+      "Design an activity and a matching assessment"
+    ]
+  },
+  "Hotel distribution": {
+    "stream": "Hospitality, Tourism & Aviation",
+    "title": "The Fundamentals of Hotel Distribution",
+    "provider": "ESSEC Business School",
+    "url": "https://www.coursera.org/learn/hotel-distribution",
+    "steps": [
+      "Map booking channels",
+      "Compare direct and intermediary costs",
+      "Recommend a channel mix for a small hotel"
+    ]
+  }
+}

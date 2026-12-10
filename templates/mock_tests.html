@@ -1,0 +1,97 @@
+{% extends 'base.html' %}
+{% block page_styles %}<link rel="stylesheet" href="{{ url_for('static', filename='mock_tests.css') }}">{% endblock %}
+{% block content %}
+<main class="mock-test">
+{% if not attempt %}
+    <section class="card">
+        <h1>Timed placement mock</h1>
+        {% if active %}
+        <p>Your mock is in progress. Resume to see your saved answers and remaining time.</p>
+        <a class="btn" href="{{ url_for('mock_tests', attempt=active.attempt_id) }}">Resume mock</a>
+        {% elif count %}
+        <p>Practice aptitude and stream-specific topics in one timed assessment.</p>
+        <dl class="mock-metrics">
+            <div><dt>Questions</dt><dd>{{ count }}</dd></div>
+            <div><dt>Time limit</dt><dd>{{ count }} min</dd></div>
+        </dl>
+        <p class="studio-muted">Each correct answer earns one point. When time runs out, your saved answers are graded automatically.</p>
+        <form method="post" action="{{ url_for('mock_tests') }}">
+            <input type="hidden" name="token" value="{{ token }}">
+            <button class="btn" name="action" value="start">Start timed mock</button>
+        </form>
+        {% else %}
+        <p>No mock questions are available for your stream yet.</p>
+        {% endif %}
+    </section>
+    <section class="card">
+        <h2>Recent mock results</h2>
+        {% if history %}
+        <ul class="mock-history">
+            {% for item in history %}
+            <li>
+                <time datetime="{{ item.date_utc | replace(' ', 'T') }}Z">{{ item.date_utc }} UTC</time>
+                <strong>{{ item.total_score }} / {{ item.max_score }}</strong>
+                <a href="{{ url_for('mock_tests', attempt=item.attempt_id) }}">Review mock {{ item.attempt_id }}</a>
+            </li>
+            {% endfor %}
+        </ul>
+        {% else %}
+        <p>Your scores and topic breakdowns will appear here after your first mock.</p>
+        {% endif %}
+    </section>
+{% elif breakdown is not none %}
+    <section class="card">
+        <a href="{{ url_for('mock_tests') }}">Back to mock tests</a>
+        <h1>Mock test result</h1>
+        {% if attempt.completed_at == attempt.deadline %}<p>Time expired. Your saved answers have been graded.</p>{% endif %}
+        <dl class="mock-metrics">
+            <div><dt>Score</dt><dd>{{ attempt.total_score }} / {{ attempt.max_score }}</dd></div>
+            <div><dt>Answered</dt><dd>{{ answers|length }} / {{ attempt.max_score }}</dd></div>
+        </dl>
+        <h2>Topic breakdown</h2>
+        <ul class="mock-history">
+        {% for topic, stats in breakdown.items() %}
+            <li><span>{{ topic }}</span><strong>{{ stats.correct }} / {{ stats.total }}</strong></li>
+        {% endfor %}
+        </ul>
+    </section>
+    <section class="card">
+        <h2>Answer review</h2>
+        {% for q in questions %}
+        {% set answer = answers.get(loop.index0|string) %}
+        <details>
+            <summary>{{ loop.index }}. {{ q.prompt }} <strong>({{ 'Correct' if answer == q.key else ('Incorrect' if answer else 'Unanswered') }})</strong></summary>
+            <p>Your answer &middot; {{ answer or 'Unanswered' }}</p>
+            <p>Correct answer &middot; {{ q.key }}</p>
+        </details>
+        {% endfor %}
+    </section>
+{% else %}
+    <section class="card">
+        <h1>Timed placement mock</h1>
+        <div class="mock-time"><span>Time remaining</span> <strong role="timer" data-mock-time="{{ remaining }}">{{ (remaining // 60) }}:{{ '%02d'|format(remaining % 60) }}</strong></div>
+        <p id="mock-save-status" class="studio-muted" aria-live="polite">Save your answers before leaving this page.</p>
+        <form id="mock-form" method="post" action="{{ url_for('mock_tests') }}">
+            <input type="hidden" name="token" value="{{ token }}">
+            <input type="hidden" name="attempt" value="{{ attempt.attempt_id }}">
+            {% for q in questions %}
+            {% set index = loop.index0 %}
+            <fieldset>
+                <legend>{{ loop.index }}. {{ q.prompt }}</legend>
+                <small>{{ q.topic }}</small>
+                {% for option in q.options %}
+                <label><input type="radio" name="q_{{ index }}" data-index="{{ index }}" value="{{ option }}"
+                        {% if answers.get(index|string) == option %}checked{% endif %}> {{ option }}</label>
+                {% endfor %}
+            </fieldset>
+            {% endfor %}
+            <div class="mock-controls">
+                <button class="btn" type="submit" name="action" value="submit">Finish and see score</button>
+                <button class="studio-secondary" type="submit" name="action" value="save">Save progress</button>
+            </div>
+        </form>
+    </section>
+    <script defer src="{{ url_for('static', filename='mock_tests.js') }}"></script>
+{% endif %}
+</main>
+{% endblock %}

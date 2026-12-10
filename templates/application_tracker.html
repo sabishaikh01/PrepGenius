@@ -1,0 +1,92 @@
+{% extends 'base.html' %}
+{% block page_styles %}
+<link rel="stylesheet" href="{{ url_for('static', filename='application_tracker.css') }}">
+{% endblock %}
+{% macro application_form(values, entry=none) %}
+<form method="post" class="tracker-form">
+    <input type="hidden" name="csrf" value="{{ token }}">
+    <input type="hidden" name="action" value="{{ 'update' if entry else 'create' }}">
+    {% if entry %}
+    <input type="hidden" name="application_id" value="{{ entry.application_id }}">
+    <input type="hidden" name="revision" value="{{ request.form.get('revision') if error and editing == entry.application_id else entry.revision }}">
+    {% else %}
+    <input type="hidden" name="submission_key" value="{{ submission_key }}">
+    {% endif %}
+    <label>Company
+        <input name="company" maxlength="120" required value="{{ values.company | default('') }}" placeholder="Company name">
+    </label>
+    <label>Role
+        <input name="role" maxlength="120" required value="{{ values.role | default('') }}" placeholder="Position title">
+    </label>
+    <label>Stage
+        <select name="stage">
+            {% for stage in stages %}
+            <option {% if stage == values.stage | default('Applied') %}selected{% endif %}>{{ stage }}</option>
+            {% endfor %}
+        </select>
+    </label>
+    <label class="tracker-action-field">Next action <small>(optional)</small>
+        <input name="next_action" maxlength="200" value="{{ values.next_action | default('') }}" placeholder="e.g. Send portfolio">
+    </label>
+    <label>Follow-up date <small>(optional)</small>
+        <input type="date" name="due_date" value="{{ values.due_date | default('') }}">
+    </label>
+    <div class="tracker-submit"><button class="btn" type="submit">{{ 'Save changes' if entry else 'Save application' }}</button></div>
+</form>
+{% endmacro %}
+{% block content %}
+<main class="application-tracker">
+    <header class="tracker-header">
+        <h1>Application tracker</h1>
+        {% if applications %}
+        <div class="tracker-counts">
+            <span><strong>{{ active_count }}</strong> active</span>
+            <span><strong>{{ due_count }}</strong> follow-ups due</span>
+        </div>
+        {% endif %}
+    </header>
+
+    <details class="card tracker-add" {% if not applications or (error and editing is none) %}open{% endif %}>
+        <summary>Add an application</summary>
+        {% if error and editing is none %}<p class="alert alert-error" role="alert">{{ error }}</p>{% endif %}
+        {{ application_form(draft if editing is none else {}) }}
+    </details>
+
+    {% if applications %}
+    <section aria-label="Your applications" class="tracker-list">
+        {% for entry in applications %}
+        <article class="card tracker-entry">
+            <div class="tracker-entry-heading">
+                <div>
+                    <h2>{{ entry.company }}</h2>
+                    <p>{{ entry.role }}</p>
+                </div>
+                <span class="tracker-stage" data-stage="{{ entry.stage }}">{{ entry.stage }}</span>
+            </div>
+            {% if entry.next_action or entry.due_date %}
+            <div class="tracker-task">
+                <p><small>Next action</small>{{ entry.next_action or 'Follow up' }}</p>
+                {% if entry.due_date %}
+                <span class="tracker-date">
+                    {% if entry.stage != 'Closed' %}
+                        {% if entry.due_date < today %}<strong>Overdue</strong>
+                        {% elif entry.due_date == today %}<strong>Due today</strong>{% endif %}
+                    {% endif %}
+                    <time datetime="{{ entry.due_date }}">{{ entry.due_date }}</time>
+                </span>
+                {% endif %}
+            </div>
+            {% endif %}
+            <details class="tracker-edit" {% if error and editing == entry.application_id %}open{% endif %}>
+                <summary aria-label="Edit application for {{ entry.role }} at {{ entry.company }}">Edit application</summary>
+                {% if error and editing == entry.application_id %}<p class="alert alert-error" role="alert">{{ error }}</p>{% endif %}
+                {{ application_form(draft if editing == entry.application_id else entry, entry) }}
+            </details>
+        </article>
+        {% endfor %}
+    </section>
+    {% else %}
+    <p class="studio-muted">Add your first application to track its stage and follow-up date.</p>
+    {% endif %}
+</main>
+{% endblock %}

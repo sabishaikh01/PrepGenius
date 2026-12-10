@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% block content %}
+{% macro controls(action) %}
+<input type="hidden" name="token" value="{{ token }}"><input type="hidden" name="section" value="{{ section }}"><input type="hidden" name="action" value="{{ action }}">
+{% endmacro %}
+{% set sections = {'overview':'Overview','accounts':'Accounts','questions':'Question bank','library':'Course library','features':'Student features','security':'Security'} %}
+<header class="resume-hero"><div class="resume-liquid" aria-hidden="true"></div><h1>Site administration</h1></header>
+<nav class="admin-tabs" aria-label="Administration">{% for key,label in sections.items() %}<a href="{{ url_for('admin_panel', section=key) }}" {% if section==key %}aria-current="page"{% endif %}>{{ label }}</a>{% endfor %}</nav>
+<section class="card admin-content"><h2>{{ sections[section] }}</h2>
+{% if section=='overview' %}
+<div class="admin-metrics">{% for value,label in [(users|length,'Registered accounts'),(questions|rejectattr('archived')|list|length,'Active questions'),(attempts,'Assessment attempts'),(features|length-g.disabled_features|length,'Enabled student features')] %}
+<div><strong>{{ value }}</strong>{{ label }}</div>{% endfor %}</div>
+{% elif section=='accounts' %}
+<div class="studio-table"><table><thead><tr><th>Name and email</th><th>Role</th><th>Joined</th><th>Access</th></tr></thead><tbody>
+{% for u in users %}<tr><td>{{ u.name }}<br>{{ u.email }}</td><td>{{ u.role }}
+{% if u.profile_id and u.user_id != session.user_id and not u.suspended %}
+<details><summary>Change role</summary><form method="post">{{ controls('role') }}
+<input type="hidden" name="uid" value="{{ u.user_id }}"><input type="hidden" name="role" value="{{ 'admin' if u.role=='student' else 'student' }}">
+<label>Your administrator password<input type="password" name="current" autocomplete="current-password" required></label><button class="studio-secondary">{{ 'Grant admin access' if u.role=='student' else 'Return to student access' }}</button></form></details>{% endif %}
+</td><td>{{ u.created_at }}</td><td>
+{% if u.role=='student' %}<form method="post">{{ controls('account') }}<input type="hidden" name="uid" value="{{ u.user_id }}"><input type="hidden" name="disabled" value="{{ 0 if u.suspended else 1 }}">
+{{ 'Suspended' if u.suspended else 'Active' }} <button class="studio-secondary">{{ 'Restore access' if u.suspended else 'Suspend access' }}</button></form>{% else %}Active{% endif %}</td></tr>{% endfor %}
+</tbody></table></div>
+{% elif section=='features' %}
+<p>Choose which tools students can open. Changes apply to signed-in students on their next request.</p>
+{% for key,label in features.items() %}<form class="admin-row" method="post">{{ controls('feature') }}<input type="hidden" name="feature" value="{{ key }}"><input type="hidden" name="disabled" value="{{ 0 if key in g.disabled_features else 1 }}">
+<strong>{{ label }}</strong><span>{{ 'Paused' if key in g.disabled_features else 'Enabled' }}</span><button class="studio-secondary">{{ 'Enable' if key in g.disabled_features else 'Pause' }}</button></form>{% endfor %}
+{% elif section=='library' %}
+{% for topic,course in catalog.items() %}<details><summary>{{ topic }}</summary>
+{% for entry in [course]+course.alternatives %}<form method="post">{{ controls('course') }}<input type="hidden" name="topic" value="{{ topic }}"><input type="hidden" name="position" value="{{ loop.index0 }}">
+<label>Course title<input name="title" required value="{{ entry.title }}"></label><label>Provider<input required name="provider" value="{{ entry.provider }}"></label><label>Course link<input required type="url" name="url" value="{{ entry.url }}"></label><button class="btn">Save course</button></form>{% endfor %}</details>{% endfor %}
+{% elif section=='security' %}
+<form method="post">{{ controls('password') }}<label>Current admin password<input name="current" type="password" autocomplete="current-password" required></label>
+<label>New password (at least 10 characters)<input name="password" minlength="10" type="password" autocomplete="new-password" required></label><label>Confirm new password<input name="confirm" type="password" autocomplete="new-password" required></label><button class="btn">Change password</button></form>
+{% elif section=='questions' %}
+<details {% if question %}open{% endif %}><summary>{{ 'Edit question' if question else 'Add a question' }}</summary>
+<form method="post">{{ controls('save_question') }}{% if question %}<input type="hidden" name="qid" value="{{ question.question_id }}">{% endif %}
+{% for key,label,choices in [('stream','Stream',['All']+career_streams|list),('category','Category',['Aptitude','Technical','Domain']),('topic','Topic',topics),('difficulty','Difficulty',['Easy','Medium','Hard'])] %}
+<label>{{ label }}<select name="{{ key }}">{% for item in choices %}<option {% if question[key]==item %}selected{% endif %}>{{ item }}</option>{% endfor %}</select></label>{% endfor %}
+<label>Question text<textarea required name="question_text">{{ question.question_text }}</textarea></label>
+{% for letter in 'abcd' %}<label>Option {{ letter|upper }}<input required name="opt_{{ letter }}" value="{{ question['opt_'+letter] }}"></label>{% endfor %}
+<label>Correct option<select name="correct">{% for letter in 'abcd' %}<option value="opt_{{ letter }}" {% if question and question['opt_'+letter]==question.answer_key %}selected{% endif %}>{{ letter|upper }}</option>{% endfor %}</select></label>
+<button class="btn">Save question</button></form></details>
+{% for q in questions %}<div class="admin-row"><div><small>{{ q.topic }} · {{ q.difficulty }} · {{ 'Archived' if q.archived else 'Active' }}</small><br>{{ q.question_text }}</div>
+<a href="{{ url_for('admin_panel', section=section, edit=q.question_id) }}">Edit</a>
+<form method="post">{{ controls('archive') }}<input type="hidden" name="qid" value="{{ q.question_id }}"><input type="hidden" name="disabled" value="{{ 0 if q.archived else 1 }}"><button class="studio-secondary">{{ 'Restore' if q.archived else 'Archive' }}</button></form></div>{% endfor %}
+{% endif %}</section>
+{% endblock %}

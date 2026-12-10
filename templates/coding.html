@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="card">
+    <h1>Programming pad</h1>
+    <p>Choose a language in the editor, enter your program, then select <strong>Run</strong>.
+       Use <strong>STDIN</strong> for input. The result panel shows output and compiler errors.</p>
+    <iframe title="Multi-language code editor and program output"
+        src="https://onecompiler.com/embed/c?theme=dark&amp;hideTitle=true"
+        style="display:block; width:100%; height:clamp(480px,72vh,840px); border:0; border-radius:10px"
+        referrerpolicy="no-referrer"></iframe>
+    <p class="studio-muted">Programs run online through OneCompiler.
+       <a href="https://onecompiler.com/c" target="_blank" rel="noopener noreferrer">Open the standalone editor</a></p>
+</section>
+<details class="card" {% if result %}open{% endif %}>
+    <summary>{{ 'Management case study' if is_mba else 'Python palindrome practice checklist' }}</summary>
+<div class="card">
+    <h2>{{ 'MBA Management Case Study Lab' if is_mba else 'IT Coding Practice Sandbox' }}</h2>
+    <p><strong>Challenge:</strong> {{ problem_title }}</p>
+    {% if is_mba %}
+        <p style="font-size:13px; color:#64748b;">Scenario: An online retail brand saw a 15% drop in repeat customers last quarter. Propose a structured turnaround strategy covering customer retention, strategic positioning (SWOT/pricing), and measurable ROI.</p>
+    {% else %}
+        <p style="font-size:13px; color:#64748b;">Write a Python function <code>is_palindrome(s)</code> that returns <code>True</code> if string <code>s</code> reads the same forwards and backwards, otherwise <code>False</code>.</p>
+    {% endif %}
+    <form method="POST">
+        <textarea name="code" rows="8" style="{{ 'font-family:inherit;' if is_mba else 'font-family:Consolas, monospace; background:#0f172a; color:#f8fafc;' }}">{{ code_input }}</textarea>
+        <button type="submit" class="btn">{{ 'Evaluate Business Strategy' if is_mba else 'Check practice criteria' }}</button>
+    </form>
+    {% if result %}
+    <div style="margin-top:16px; padding:14px; background:#f8fafc; border-radius:6px; border:1px solid #cbd5e1;">
+        <h4>Evaluation Criteria: {{ result.passed }} / {{ result.total }} Passed</h4>
+        <ul>
+            {% for label, ok in result.checks %}
+            <li>{{ '✅' if ok else '❌' }} {{ label }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+    {% endif %}
+</div>
+</details>
+{% endblock %}

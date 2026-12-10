@@ -1,0 +1,253 @@
+{
+  "IT & Computer Science": {
+    "degrees": [
+      "MCA",
+      "BCA",
+      "B.Tech",
+      "B.E.",
+      "M.Tech",
+      "B.Sc.",
+      "M.Sc.",
+      "Diploma",
+      "Ph.D."
+    ],
+    "roles": [
+      "Full Stack Developer",
+      "Software Engineer (SDE)",
+      "Data Analyst / AI Engineer",
+      "Data Scientist",
+      "Cloud Engineer",
+      "QA Engineer",
+      "DevOps Engineer",
+      "Cybersecurity Analyst",
+      "Mobile Developer",
+      "Database Administrator"
+    ]
+  },
+  "Management & Commerce (MBA)": {
+    "degrees": [
+      "MBA",
+      "BBA",
+      "B.Com",
+      "M.Com",
+      "BMS",
+      "PGDM",
+      "Ph.D."
+    ],
+    "roles": [
+      "Financial Analyst",
+      "Marketing & Brand Manager",
+      "HR & Operations Manager",
+      "Management Consultant",
+      "Product Manager",
+      "Business Analyst",
+      "Accountant",
+      "Investment Analyst",
+      "Supply Chain Analyst",
+      "Sales Executive",
+      "Talent Acquisition Specialist"
+    ]
+  },
+  "Core Engineering & Technology": {
+    "degrees": [
+      "B.Tech",
+      "B.E.",
+      "M.Tech",
+      "M.E.",
+      "Diploma",
+      "Ph.D."
+    ],
+    "roles": [
+      "Mechanical Engineer",
+      "Civil Engineer",
+      "Electrical Engineer",
+      "Electronics Engineer",
+      "Chemical Engineer",
+      "Aerospace Engineer",
+      "Industrial Engineer",
+      "Quality Engineer",
+      "Robotics Engineer"
+    ]
+  },
+  "Natural Sciences & Mathematics": {
+    "degrees": [
+      "B.Sc.",
+      "M.Sc.",
+      "BS",
+      "MS",
+      "Ph.D."
+    ],
+    "roles": [
+      "Research Associate",
+      "Statistician",
+      "Laboratory Analyst",
+      "Biotechnologist",
+      "Environmental Scientist",
+      "Actuarial Analyst"
+    ]
+  },
+  "Medicine & Allied Health": {
+    "degrees": [
+      "MBBS",
+      "BDS",
+      "B.Sc.",
+      "M.Sc.",
+      "BPT",
+      "MPT",
+      "B.Pharm",
+      "M.Pharm",
+      "MD",
+      "MS",
+      "MPH",
+      "Pharm.D.",
+      "BAMS",
+      "BHMS",
+      "Ph.D."
+    ],
+    "roles": [
+      "Clinical Research Associate",
+      "Pharmacist",
+      "Nurse",
+      "Physiotherapist",
+      "Public Health Analyst",
+      "Medical Officer",
+      "Dentist"
+    ]
+  },
+  "Arts, Humanities & Social Sciences": {
+    "degrees": [
+      "BA",
+      "MA",
+      "BSW",
+      "MSW",
+      "Ph.D."
+    ],
+    "roles": [
+      "Policy Analyst",
+      "Social Worker",
+      "Research Assistant",
+      "Content Writer",
+      "Translator",
+      "Community Coordinator"
+    ]
+  },
+  "Law & Public Policy": {
+    "degrees": [
+      "LL.B.",
+      "BA LL.B.",
+      "BBA LL.B.",
+      "LL.M.",
+      "MPP",
+      "Ph.D."
+    ],
+    "roles": [
+      "Legal Associate",
+      "Compliance Analyst",
+      "Policy Researcher",
+      "Contracts Analyst"
+    ]
+  },
+  "Design, Media & Communication": {
+    "degrees": [
+      "B.Des.",
+      "M.Des.",
+      "BFA",
+      "MFA",
+      "BA",
+      "MA",
+      "BJMC",
+      "MJMC",
+      "Diploma"
+    ],
+    "roles": [
+      "UX Designer",
+      "Graphic Designer",
+      "Journalist",
+      "Visual Designer",
+      "Animator",
+      "Video Editor",
+      "Public Relations Executive"
+    ]
+  },
+  "Architecture & Planning": {
+    "degrees": [
+      "B.Arch.",
+      "M.Arch.",
+      "B.Plan.",
+      "M.Plan.",
+      "Diploma",
+      "Ph.D."
+    ],
+    "roles": [
+      "Architect",
+      "Urban Planner",
+      "BIM Coordinator",
+      "Landscape Designer"
+    ]
+  },
+  "Education & Training": {
+    "degrees": [
+      "B.Ed.",
+      "M.Ed.",
+      "D.El.Ed.",
+      "BA",
+      "MA",
+      "Ph.D."
+    ],
+    "roles": [
+      "Teacher",
+      "Instructional Designer",
+      "Academic Coordinator",
+      "Learning Designer"
+    ]
+  },
+  "Agriculture & Food Sciences": {
+    "degrees": [
+      "B.Sc.",
+      "M.Sc.",
+      "B.Tech",
+      "M.Tech",
+      "B.V.Sc.",
+      "Ph.D."
+    ],
+    "roles": [
+      "Agronomist",
+      "Food Technologist",
+      "Agricultural Officer",
+      "Food Quality Analyst"
+    ]
+  },
+  "Hospitality, Tourism & Aviation": {
+    "degrees": [
+      "BHM",
+      "B.Sc.",
+      "BBA",
+      "MBA",
+      "BA",
+      "Diploma"
+    ],
+    "roles": [
+      "Hotel Operations Associate",
+      "Travel Consultant",
+      "Event Coordinator",
+      "Airline Operations Executive"
+    ]
+  },
+  "Interdisciplinary & Vocational Studies": {
+    "degrees": [
+      "BA",
+      "B.Sc.",
+      "B.Voc.",
+      "M.Voc.",
+      "Diploma",
+      "PG Diploma",
+      "Ph.D."
+    ],
+    "roles": [
+      "Project Coordinator",
+      "Operations Associate",
+      "Field Technician",
+      "Program Associate"
+    ]
+  }
+}

@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card">
+    <h3>Select Assessment Topic</h3>
+    {% if 'mock_tests' not in g.disabled_features %}<p><a href="{{ url_for('mock_tests') }}">Take a timed mock test</a></p>{% endif %}
+    <form method="POST" action="/quiz" style="display:flex; gap:12px; align-items:center;">
+        <select name="topic" style="margin:0;">
+            {% for t in topics %}
+            <option value="{{ t }}" {% if t == selected_topic %}selected{% endif %}>{{ t }}</option>
+            {% endfor %}
+        </select>
+        <button type="submit" class="btn">Load Questions</button>
+    </form>
+</div>
+
+<div class="card">
+    <h3>Topic: {{ selected_topic }}</h3>
+    <form method="POST" action="/submit_quiz">
+        <input type="hidden" name="topic" value="{{ selected_topic }}">
+        {% for q in questions %}
+        <div style="margin-bottom:18px; padding-bottom:12px; border-bottom:1px solid #e2e8f0;">
+            <p><strong>Q{{ loop.index }} [{{ q['difficulty'] }}]: {{ q['question_text'] }}</strong></p>
+            {% for opt in [q['opt_a'], q['opt_b'], q['opt_c'], q['opt_d']] %}
+            <label style="display:block; margin:6px 0; cursor:pointer;">
+                <input type="radio" name="q_{{ q['question_id'] }}" value="{{ opt }}" style="width:auto;" required> {{ opt }}
+            </label>
+            {% endfor %}
+        </div>
+        {% endfor %}
+        <button type="submit" class="btn">Submit Assessment</button>
+    </form>
+</div>
+{% endblock %}

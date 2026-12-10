@@ -1,0 +1,13 @@
+.resume-job-field { margin: 0 0 1rem; }
+.resume-job-field summary { color: #155662; cursor: pointer; font-weight: 600; }
+.resume-job-field[open] summary { margin-bottom: .75rem; }
+.resume-report h2 { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem; margin-top: 0; }
+.resume-report h2 span { color: #07565b; background: #daf2ed; border-radius: .5rem; padding: .15rem .55rem; }
+.resume-report { line-height: 1.5; overflow-wrap: anywhere; }
+.resume-edits { padding-left: 1.5rem; }
+.resume-edits li { padding-left: .3rem; margin: .8rem 0; }
+.resume-edits li::marker { font-weight: 700; color: #126a69; }
+.resume-edits p { margin: .15rem 0; }
+.resume-report blockquote { margin: .7rem 0; padding: .7rem 1rem; border-left: 3px solid #178583; background: #eff7f6; }
+.resume-starter { font-style: italic; }
+#resume-text { scroll-margin-top: 9rem; }

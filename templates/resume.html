@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+{% block page_styles %}<link rel="stylesheet" href="{{ url_for('static', filename='resume-review.css') }}">{% endblock %}
+{% block content %}
+<section class="resume-hero">
+    <div class="resume-liquid" aria-hidden="true"></div>
+    <h1>Resume ATS scanner</h1>
+    <p>Review your resume for <strong>{{ target_role }}</strong> and find what to improve before applying.</p>
+</section>
+<div class="card">
+    <form method="POST" enctype="multipart/form-data">
+        <label for="resume-file"><strong>Choose a resume from your laptop</strong></label>
+        <p class="studio-muted" id="resume-formats">PDF with selectable text, DOCX, or TXT · Up to 5 MB</p>
+        <input class="resume-picker" type="file" name="resume_file" id="resume-file" accept=".pdf,.docx,.txt" aria-describedby="resume-formats">
+        <label for="resume-text">{{ 'Edit the scanned text' if scan_result else 'Or paste your resume text' }}</label>
+        <textarea id="resume-text" name="resume_text" rows="7" placeholder="Paste your skills, experience, and projects here">{{ resume_text }}</textarea>
+        <details class="resume-job-field" {% if job_text %}open{% endif %}>
+            <summary>Compare with a job description (optional)</summary>
+            <label for="resume-job">Job description</label>
+            <textarea id="resume-job" name="job_text" rows="4" maxlength="12000" placeholder="Paste the responsibilities and required skills from a job posting">{{ job_text }}</textarea>
+        </details>
+        {% if upload_error %}<p class="alert alert-error" role="alert">{{ upload_error }}</p>{% endif %}
+        <button type="submit" class="btn">{{ 'Scan revised resume' if scan_result else 'Analyze resume' }}</button>
+    </form>
+</div>
+
+{% if scan_result %}
+{% set review = scan_result.review %}
+<section class="card resume-report">
+    <h2>Role keyword match <span>{{ scan_result.score }}%</span></h2>
+    <p>{{ scan_result.matched|length }} of {{ scan_result.matched|length + scan_result.missing|length }} terms found
+    {% if has_role_benchmark %}in the PrepGenius checklist for {{ target_role }}.{% else %}in the general resume checklist used for this role.{% endif %}</p>
+    <div class="progress-bar-bg" aria-hidden="true"><div class="progress-bar-fill" style="width:{{ scan_result.score }}%"></div></div>
+    <p><strong>Found in your resume</strong><br>{{ scan_result.matched|join(', ') or 'None of the checklist terms found.' }}</p>
+    {% if scan_result.missing %}<p><strong>Terms to review</strong><br>{{ scan_result.missing|join(', ') }}</p>{% endif %}
+</section>
+<section class="card resume-report">
+    <h2>What to improve first</h2>
+    <ol class="resume-edits">
+        {% for title, action in review.edits %}<li><strong>{{ title }}</strong><p>{{ action }}</p></li>{% endfor %}
+    </ol>
+    {% if review.rewrites %}<h3>Strengthen a line from your resume</h3>
+    {% for line, prompt, starter in review.rewrites %}
+        <blockquote>{{ line }}</blockquote><p><strong>{{ prompt }}</strong> Fill in the details you can support.</p>
+        <p class="resume-starter">{{ starter }}</p>
+    {% endfor %}{% endif %}
+    <a href="#resume-text">Edit your resume text</a>
+</section>
+{% if review.job_match is not none %}
+<section class="card resume-report">
+    <h2>Job description comparison</h2>
+    {% if review.job_match.found or review.job_match.missing %}
+        <p><strong>Recognized terms in both texts</strong><br>{{ review.job_match.found|join(', ') or 'None found in both.' }}</p>
+        <p><strong>Recognized posting terms missing from your resume</strong><br>{{ review.job_match.missing|join(', ') or 'All recognized posting terms appeared in your resume.' }}</p>
+        <p class="studio-muted">For a missing skill you have used, describe a project that demonstrates it.</p>
+    {% else %}<p>The posting contains no terms from the built-in skills list. Pick a responsibility from the posting and describe a time you did similar work.</p>{% endif %}
+</section>
+{% endif %}
+{% endif %}
+{% endblock %}

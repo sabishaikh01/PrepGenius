@@ -1,0 +1,48 @@
+.placement-report {
+    max-width: 850px;
+    margin: 0 auto 2rem;
+    background: white;
+    color: #183542;
+    border: 1px solid #cadbdd;
+    border-top: 5px solid #006766;
+    border-radius: 12px;
+    padding: clamp(1rem, 4vw, 2.8rem);
+    box-shadow: 0 10px 36px #1839440d;
+    overflow-wrap: anywhere;
+}
+.pr-masthead, .pr-activities dd { display: flex; flex-wrap: wrap; align-items: baseline; gap: .35rem 1rem; }
+.pr-masthead { justify-content: space-between; align-items: center; color: #006766; font-weight: 700; }
+.placement-report h1 { font-size: clamp(1.8rem, 5vw, 2.8rem); line-height: 1.1; margin: 1.5rem 0 1rem; letter-spacing: -.035em; }
+.pr-byline { font-size: 1.35rem; font-weight: 650; margin: 0; }
+.pr-academic, .pr-role, .pr-date { margin: .35rem 0; }
+.pr-date, .pr-activities time { color: #49626b; font-size: .88rem; }
+.pr-date { margin-top: 1rem; }
+.placement-report section { border-top: 1px solid #cadbdd; margin-top: 1.35rem; padding-top: 1rem; }
+.placement-report h2 { font-size: 1.2rem; margin: 0 0 .65rem; }
+.placement-report section p { margin: 0; }
+.placement-report thead th { color: #31545b; background: #edf5f4; }
+.placement-report tbody th { font-weight: 550; background: transparent; color: inherit; }
+.pr-table-wrap { overflow-x: auto; }
+.pr-mocks { list-style: none; padding: 0; margin: 0; display: flex; gap: .5rem; flex-wrap: wrap; }
+.pr-mocks li { display: grid; gap: .25rem; padding: .5rem 1rem; background: #f1f7f6; border-left: 2px solid #388381; }
+.pr-mocks time { font-size: .85rem; }
+.pr-activities { margin: 0; }
+.pr-activities > div { display: grid; grid-template-columns: minmax(8rem, 25%) 1fr; gap: .4rem; padding: .65rem 0; }
+.pr-activities dt { font-weight: 650; }
+.pr-activities dd { margin: 0; }
+.pr-activities dd span { flex-basis: 100%; }
+@media (max-width: 540px) {
+    .pr-activities > div { grid-template-columns: 1fr; }
+    .placement-report th, .placement-report td { padding: .45rem .25rem; }
+}
+@page { margin: 15mm; }
+@media print {
+    body { background: white !important; color: black; min-height: auto; }
+    .navbar, .pr-print, .container > .alert { display: none !important; }
+    .container { margin: 0; padding: 0; max-width: none; }
+    .placement-report { box-shadow: none; border: 0; border-radius: 0; margin: 0; padding: 0; max-width: none; font-size: 10pt; }
+    .placement-report h1 { font-size: 22pt; }
+    .placement-report h2 { break-after: avoid; }
+    .pr-table-wrap { overflow: visible; }
+    .placement-report tr, .pr-activities > div, .pr-mocks li { break-inside: avoid; }
+}

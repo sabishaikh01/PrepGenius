@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card">
+    <h2>AI Mock Interview & Communication Evaluator</h2>
+    <form method="POST">
+        <label>Choose Interview Question</label>
+        <select name="q_key" onchange="this.form.submit()">
+            {% for key, q_text in questions.items() %}
+            <option value="{{ key }}" {% if key == selected_key %}selected{% endif %}>{{ q_text }}</option>
+            {% endfor %}
+        </select>
+        <p style="background:#eff6ff; padding:12px; border-radius:6px;"><strong>Interviewer Prompt:</strong> {{ questions[selected_key] }}</p>
+        <label>Your Response</label>
+        <textarea name="answer_text" rows="5" placeholder="Type your structured interview answer here..." required>{{ feedback_data.answer if feedback_data else '' }}</textarea>
+        <button type="submit" class="btn">Evaluate Response</button>
+    </form>
+    {% if feedback_data %}
+    <div style="margin-top:18px; padding:16px; background:#f0fdf4; border-left:4px solid #16a34a; border-radius:6px;">
+        <h4 style="margin-top:0;">Rubric Evaluation Feedback</h4>
+        <p>{{ feedback_data.feedback }}</p>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

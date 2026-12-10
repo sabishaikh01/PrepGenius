@@ -1,0 +1,34 @@
+.application-tracker { max-width: 880px; margin: 0 auto; }
+.tracker-header, .tracker-entry-heading, .tracker-counts, .tracker-task {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+}
+.tracker-header { margin: 20px 0; }
+.tracker-header h1 { margin: 0; font-size: clamp(1.8rem, 4vw, 2.65rem); letter-spacing: -.04em; }
+.tracker-counts { justify-content: start; font-size: .9rem; color: #375962; }
+.tracker-counts strong { color: var(--ocean-deep); }
+.application-tracker details > summary { cursor: pointer; color: var(--ocean-action); font-weight: 650; }
+.tracker-add { border-top: 4px solid var(--ocean-action); }
+.tracker-form { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 18px; }
+.tracker-form label { font-size: .9rem; font-weight: 650; }
+.tracker-form label small { font-weight: 400; color: #49636c; }
+.tracker-form input, .tracker-form select { margin: 5px 0 0; min-height: 40px; background: white; }
+.tracker-action-field { grid-column: span 2; }
+.tracker-submit { grid-column: 1 / -1; }
+.tracker-entry-heading { align-items: flex-start; }
+.tracker-entry h2 { margin: 0; font-size: 1.2rem; color: var(--ocean-deep); overflow-wrap: anywhere; }
+.tracker-entry-heading p { margin: 3px 0 0; color: #48636b; overflow-wrap: anywhere; }
+.tracker-stage { border-radius: 20px; padding: 4px 12px; background: #deeff1; color: #194953; font-size: .83rem; font-weight: 650; }
+.tracker-stage[data-stage="Offer"] { background: #d5f4df; color: #165337; }
+.tracker-stage[data-stage="Closed"] { background: #eceff1; color: #465764; }
+.tracker-task { background: #f2f8f8; border-radius: 8px; padding: 10px 12px; margin: 14px 0; }
+.tracker-task p { margin: 0; overflow-wrap: anywhere; }
+.tracker-task small { display: block; color: #49636c; margin-bottom: 2px; }
+.tracker-date { display: flex; gap: 6px; align-items: center; color: #375962; font-size: .88rem; }
+.tracker-date strong { color: #824414; }
+.tracker-edit { margin-top: 12px; font-size: .9rem; }
+.application-tracker [role="alert"] { margin-top: 12px; }
+@media (max-width: 650px) {
+    .tracker-form { grid-template-columns: 1fr; }
+    .tracker-action-field { grid-column: auto; }
+    .tracker-header { align-items: flex-start; flex-direction: column; }
+}

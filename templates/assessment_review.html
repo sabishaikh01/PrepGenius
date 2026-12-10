@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block content %}
+<header class="card review-header">
+    <a class="review-back" href="{{ url_for('progress') }}">Back to Progress</a>
+    <h1>Assessment Review</h1>
+    <p>{{ attempt.topic }} &middot; {{ attempt.completed_at }}</p>
+    <div class="review-actions">
+        <div class="review-score">Score <strong>{{ attempt.total_score }} / {{ attempt.max_score }}</strong></div>
+        {% if can_practice %}
+        <a class="btn" href="{{ url_for('practice_missed', attempt_id=attempt.attempt_id) }}">Practice missed questions</a>
+        {% endif %}
+    </div>
+</header>
+
+<section class="card">
+    <h2>Your Answers</h2>
+    {% if responses %}
+        {% if responses | rejectattr('has_snapshot') | list %}
+        <p class="studio-muted">For older attempts, grades reflect your submission. Question text and answer keys come from the current question bank.</p>
+        {% endif %}
+        <ol class="review-answers">
+            {% for response in responses %}
+            <li>
+                <h3>{{ response.question_text or 'Question unavailable' }}</h3>
+                <span class="badge {{ 'badge-green' if response.is_correct else 'badge-amber' }}">{{ 'Correct' if response.is_correct else ('Incorrect' if response.answer else 'Unanswered') }}</span>
+                <dl>
+                    <div>
+                    <dt>Your answer</dt>
+                    <dd>{{ response.answer or 'No answer submitted' }}</dd>
+                    </div>
+                    <div>
+                    <dt>{{ 'Correct answer' if response.has_snapshot else 'Current answer key' }}</dt>
+                    <dd>{{ response.answer_key or 'Unavailable' }}</dd>
+                    </div>
+                </dl>
+            </li>
+            {% endfor %}
+        </ol>
+    {% else %}
+        <p>This attempt has no saved answers.</p>
+    {% endif %}
+</section>
+{% endblock %}
